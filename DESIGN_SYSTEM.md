@@ -209,12 +209,12 @@ All global text classes have `max-width: 504px`. This is the reading column. It 
 | Breakpoint  | Navigation                                             | What changes                                                    |
 |-------------|--------------------------------------------------------|-----------------------------------------------------------------|
 | > 1032px    | Fixed left sidebar (`.side-nav`)                       | Full nav visible                                                |
-| 481–1032px  | Inline top nav (`.header-nav`)                         | Work / About / Resume links, right-aligned                      |
+| 481–1032px  | Inline top nav (`.header-nav`)                         | Work / About / Contact links, right-aligned                     |
 | ≤ 480px     | Hamburger menu (`.hamburger` + `.mobile-menu-overlay`) | Inline nav hides; hamburger appears; full-screen overlay on tap |
 
 **At ≤768px:** "View →" link hides from work cards; full card becomes the tap target via a pseudo-element overlay.
 
-**At ≤480px:** Type sizes scale down (title 26→22px, heading 20→18px, body 16→14px). Side padding reduces to 16px. About page experience year hides. Hero animation duration reduces.
+**At ≤480px:** Type sizes scale down (title 26→22px, heading 20→18px, body 16→14px). Side padding reduces to 16px. About page experience year hides. Hero is static: grayscale, no caption, no tap interaction.
 
 ---
 
@@ -256,7 +256,7 @@ All global text classes have `max-width: 504px`. This is the reading column. It 
 
 **`.work-preview` base styles:**
 - Border: `1px solid var(--color-border-light)` (#CCCCCC)
-- Border-radius: `16px`
+- Border-radius: `16px` (`--radius-lg`); `8px` (`--radius-md`) at ≤768px to match playground cards
 - Aspect ratio: `900 / 475`
 - Max-width: `768px`
 - Background: `var(--color-bg)` (overridden per case study)
@@ -314,7 +314,11 @@ Each narrative section (Context, Problem, Goal, Solution, Process) follows the s
 
 **Mobile menu (≤480px):**
 - Full-screen overlay, background `--color-bg`
-- Links: 20px heading size, 400 weight, secondary; active = primary + 500 weight
+- Links: 20px heading size, 400 weight, secondary; active = primary (same as other sizes)
+
+**Contact (`.contact-nav`):** replaces the old Resume link. Icons are cloned from `.footer-right` by `index.js`: 24px, horizontal flex, 12px gap.
+- Side nav + header nav: hover reveals icons 16px below "Contact" (left-aligned in side nav, right-aligned in header). An invisible `::before` bridge covers the gap + 8px tolerance, with a 150ms grace delay before hiding. Clicking "Contact" opens a `mailto:` email. Pure CSS; keyboard users get it via `:focus-visible`. Not shown in the case study side nav.
+- Drawer: tapping "Contact" swaps the text for the icons (`.is-replaced`); resets when the drawer closes.
 
 ---
 

@@ -45,16 +45,27 @@
   setTimeout(reveal, 1200);
 })();
 
-const RESUME_URL = 'https://drive.google.com/file/d/1NfbM-w1RAvNZbPZS0g8rHo0r04S-XuhN/view?usp=sharing';
-
-// 1) Global: hydrate resume links
+// 1) Global: contact nav — copy the footer icons into each Contact popover
+// (footer is the single source of truth). Hover/reveal is handled in CSS.
 document.addEventListener('DOMContentLoaded', () => {
-  document.querySelectorAll('a[data-resume-link]').forEach(a => {
-    a.setAttribute('href', RESUME_URL);
-    a.setAttribute('target', '_blank');
-    a.setAttribute('rel', 'noopener noreferrer');
+  const footerIcons = document.querySelectorAll('.footer-right a');
+  document.querySelectorAll('[data-contact-icons]').forEach(container => {
+    footerIcons.forEach(icon => container.appendChild(icon.cloneNode(true)));
+  });
+
+  // Mobile drawer: tapping Contact swaps the text for the icons
+  document.querySelectorAll('.mobile-menu-nav .contact-trigger').forEach(btn => {
+    btn.addEventListener('click', () => btn.parentElement.classList.add('is-replaced'));
   });
 });
+
+// Reset the drawer's Contact item back to text — waits for the 300ms
+// drawer fade-out so the swap isn't visible while it closes
+function resetDrawerContact() {
+  setTimeout(() => {
+    document.querySelectorAll('.mobile-menu-nav .contact-nav').forEach(el => el.classList.remove('is-replaced'));
+  }, 300);
+}
 
 // 2) Global: mobile menu controls (referenced by inline onclick handlers)
 window.toggleMobileMenu = function toggleMobileMenu() {
@@ -64,6 +75,7 @@ window.toggleMobileMenu = function toggleMobileMenu() {
   overlay.classList.toggle('active');
   hamburger.classList.toggle('active');
   document.body.style.overflow = overlay.classList.contains('active') ? 'hidden' : '';
+  if (!overlay.classList.contains('active')) resetDrawerContact();
 };
 
 window.closeMobileMenu = function closeMobileMenu() {
@@ -73,6 +85,7 @@ window.closeMobileMenu = function closeMobileMenu() {
   overlay.classList.remove('active');
   hamburger.classList.remove('active');
   document.body.style.overflow = '';
+  resetDrawerContact();
 };
 
 // 3) Global: non-breaking listeners (guarded to avoid duplicates while inline scripts still exist)
@@ -126,7 +139,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (heroImageWrap && !window.__heroTapRevealInit) {
     window.__heroTapRevealInit = true;
     heroImageWrap.addEventListener('click', function() {
-      if (window.innerWidth <= 1032) {
+      if (window.innerWidth > 480 && window.innerWidth <= 1032) {
         this.classList.toggle('hero-image--active');
       }
     });

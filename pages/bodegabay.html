@@ -69,7 +69,10 @@
       <nav class="header-nav">
         <a href="/" class="header-nav-link">Work</a>
         <a href="/about" class="header-nav-link">About</a>
-        <a href="#" class="header-nav-link" data-resume-link>Resume</a>
+        <div class="contact-nav">
+          <a href="mailto:w0skinner@gmail.com" class="header-nav-link contact-trigger">Contact</a>
+          <div class="contact-icons" data-contact-icons></div>
+        </div>
       </nav>
       <button class="hamburger" aria-label="Menu" onclick="toggleMobileMenu()">
         <img src="../assets/media/icons/hamburger.svg" alt="Menu icon"/>
@@ -87,7 +90,10 @@
         <ul class="mobile-menu-nav">
           <li><a href="/" onclick="closeMobileMenu()">Work</a></li>
           <li><a href="/about" onclick="closeMobileMenu()">About</a></li>
-          <li><a data-resume-link href="#" onclick="closeMobileMenu()">Resume</a></li>
+          <li class="contact-nav">
+            <button type="button" class="contact-trigger">Contact</button>
+            <div class="contact-icons" data-contact-icons></div>
+          </li>
         </ul>
       </nav>
     </div>
@@ -103,7 +109,7 @@
         <h1 class="headline-global">
           Bodega Bay Lavender Online Store
         </h1>
-        <p class="paragraph-global">Jul - Dec 2025 · Shipped</p>
+        <p class="paragraph-global">Jul - Mar 2026 · Shipped</p>
         <img src="../assets/media/index/bbl-thumbnail.webp" alt="Bodega Bay Lavender online store preview" class="work-preview" width="2200" height="1238" loading="eager" decoding="async"/>
       </div>
     </section>
