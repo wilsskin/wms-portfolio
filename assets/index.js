@@ -1,6 +1,16 @@
 // main.js
 // Add any site-wide JavaScript here
 
+// Arriving from a case study: flag <html> so the side nav links animate in
+(function() {
+  try {
+    if (sessionStorage.getItem('navFromCase')) {
+      sessionStorage.removeItem('navFromCase');
+      if (document.querySelector('.side-nav-links')) document.documentElement.classList.add('from-case');
+    }
+  } catch (err) {}
+})();
+
 // First paint gate - reveal page after images load
 (function() {
   if (document.readyState === 'complete') {
@@ -17,6 +27,33 @@
       document.documentElement.classList.add('ready');
     }, 300);
   }
+})();
+
+// Hero image: decode the color copy up front so the first hover doesn't
+// have to unpack the image mid-animation (the main cause of first-hover lag)
+(function() {
+  const heroColor = document.querySelector('.hero-image-color');
+  if (heroColor && heroColor.decode) heroColor.decode().catch(() => {});
+})();
+
+// Hero image (mouse, >480px): the image is laid out at its full expanded
+// width and scaled down to 288px at rest (see "Hero image" in style.css).
+// That full width depends on the window (504px, or the column if narrower),
+// so keep the rest scale and the push-down distance in sync with it.
+(function() {
+  const wrap = document.getElementById('heroImageWrap');
+  if (!wrap || !window.ResizeObserver) return;
+  const REST_WIDTH = 288;
+  const root = document.documentElement;
+  new ResizeObserver(() => {
+    // offsetWidth/Height = layout size, unaffected by the scale transform
+    const w = wrap.offsetWidth;
+    const h = wrap.offsetHeight;
+    if (!w) return;
+    const scale = Math.min(1, REST_WIDTH / w);
+    root.style.setProperty('--hero-scale', scale.toFixed(4));
+    root.style.setProperty('--hero-push', (h * (1 - scale)).toFixed(2) + 'px');
+  }).observe(wrap);
 })();
 
 // Case study thumbnails: wait until decoded, then reveal all together so

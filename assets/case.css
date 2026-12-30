@@ -744,6 +744,107 @@
 .section-medium { padding-top: var(--spacing-xxlarge); }
 .spacing-small { margin-top: var(--spacing-small); }
 
+/* Process toggle: banner that shows/hides the process section (case-nav.js).
+   Whole banner is the button; text uses the standard .text-container +
+   .paragraph-global pattern (504px max); right side uses the text-link + arrow pattern. */
+.process-banner {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xsmall);
+  width: 100%;
+  padding: var(--spacing-small);
+  background: var(--color-surface);
+  border: none;
+  border-radius: var(--radius-lg);
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.process-banner-logo {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  flex-shrink: 0;
+}
+.process-banner-text {
+  flex: 1;
+  min-width: 0;
+}
+.process-banner-title {
+  display: block;
+  font-size: var(--type-size-body);
+  line-height: 1.4;
+  color: var(--color-text-primary);
+}
+.process-banner-sub { display: block; }
+.process-banner-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  margin-left: auto;
+  white-space: nowrap;
+  font-size: var(--type-size-body);
+  color: var(--color-text-secondary);
+  transition: color 0.3s cubic-bezier(0.33, 1, 0.68, 1);
+}
+/* Same arrow + hover nudge as "View →": wrapper moves, svg is rotated
+   to point down (closed) / up (open) */
+.process-banner-arrow-wrap {
+  display: inline-flex;
+  align-items: center;
+  transition: transform 0.3s cubic-bezier(0.33, 1, 0.68, 1);
+}
+.process-banner-arrow {
+  display: block;
+  width: 22px;
+  height: 22px;
+  transform: rotate(-90deg);
+  transition: transform 0.3s cubic-bezier(0.33, 1, 0.68, 1);
+}
+.process-banner-arrow path { stroke: currentColor; }
+.process-banner[aria-expanded="true"] .process-banner-arrow { transform: rotate(90deg); }
+/* Hover the link itself (not the whole banner): text darkens, arrow nudges
+   4px in the direction it points */
+@media (hover: hover) and (pointer: fine) {
+  .process-banner-link:hover { color: var(--color-text-primary); }
+  .process-banner-link:hover .process-banner-arrow-wrap { transform: translateY(4px); }
+  .process-banner[aria-expanded="true"] .process-banner-link:hover .process-banner-arrow-wrap { transform: translateY(-4px); }
+}
+.process-banner:focus-visible .process-banner-link { color: var(--color-text-primary); }
+
+/* Collapsed: banner sits closer to "More work" (64px, 48px on tablet/mobile).
+   Expanded: the process content gets the normal section spacing. */
+.process-content[hidden] + .more-work { padding-top: var(--spacing-large); }
+
+/* Expanded: process starts 64px below the banner (48px on tablet/mobile) */
+.process-content > .process-section:first-child { padding-top: var(--spacing-large); }
+
+/* Side nav "Process" link is hidden until the process is expanded */
+.side-nav-section-link[hidden] { display: none; }
+
+/* Gentle fade-in when the process opens */
+.process-content.is-revealing {
+  animation: process-reveal 400ms cubic-bezier(0.33, 1, 0.68, 1);
+}
+@keyframes process-reveal {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .process-content.is-revealing { animation: none; }
+  .process-banner-arrow,
+  .process-banner-arrow-wrap { transition: none; }
+}
+/* Mobile: smaller logo; link drops below the text, lined up with it */
+@media (max-width: 480px) {
+  .process-banner { flex-wrap: wrap; align-items: flex-start; gap: var(--spacing-unit) var(--spacing-xsmall); }
+  .process-banner-logo { width: 32px; height: 32px; }
+  .process-banner-text { flex-basis: calc(100% - 32px - var(--spacing-xsmall)); }
+  .process-banner-link { margin-left: calc(32px + var(--spacing-xsmall)); }
+}
+
 /* Page Layout */
 .page-layout-wrapper {
   position: relative;

@@ -315,10 +315,11 @@ Each narrative section (Context, Problem, Goal, Solution, Process) follows the s
 **Mobile menu (≤480px):**
 - Full-screen overlay, background `--color-bg`
 - Links: 20px heading size, 400 weight, secondary; active = primary (same as other sizes)
+- Open: overlay fades in over 400ms (ease-out) and the links rise in with a ~60ms stagger. Close: 250ms fast-exit fade.
 
-**Contact (`.contact-nav`):** replaces the old Resume link. Icons are cloned from `.footer-right` by `index.js`: 24px, horizontal flex, 12px gap.
-- Side nav + header nav: hover reveals icons 16px below "Contact" (left-aligned in side nav, right-aligned in header). An invisible `::before` bridge covers the gap + 8px tolerance, with a 150ms grace delay before hiding. Clicking "Contact" opens a `mailto:` email. Pure CSS; keyboard users get it via `:focus-visible`. Not shown in the case study side nav.
-- Drawer: tapping "Contact" swaps the text for the icons (`.is-replaced`); resets when the drawer closes.
+**Contact (`.contact-nav`):** replaces the old Resume link. Icons are cloned from `.footer-right` by `index.js`: 24px, horizontal flex, 12px gap (drawer: 32px icons, 24px gap).
+- Side nav + header nav: hover reveals icons 16px below "Contact" (left-aligned in side nav, right-aligned in header). An invisible `::before` bridge covers the gap + 8px tolerance, with a 50ms grace delay before hiding. Enter: 400ms ease-out; exit: 150ms fast-exit curve. Clicking "Contact" opens a `mailto:` email. Pure CSS; keyboard users get it via `:focus-visible`. Not shown in the case study side nav.
+- Drawer: tapping "Contact" fades the text out and the icons rise in one after another (`.is-replaced`); resets when the drawer closes.
 
 ---
 
@@ -341,6 +342,8 @@ Single-shadow elevations (`--shadow-light`, `--shadow-medium`) are the default. 
 **Hover:** color shifts from secondary → primary (text elements), or `opacity: 0.7` (generic links). Maintain underline on links.
 
 **Transition timing:** `cubic-bezier(0.33, 1, 0.68, 1)` (ease-out spring) at 0.3–0.4s for most interactions. `cubic-bezier(0.22, 1, 0.36, 1)` for fast exits. Be consistent — don't introduce new easing curves.
+
+**Animation performance:** animate only `transform` / `scale` / `translate` / `opacity`. Never animate `width`, `height`, margins or `filter`: they make the browser re-lay-out or repaint every frame. The homepage hero shows the pattern (above 480px, mouse only). The image is laid out at its full expanded width (504px, or the content column if narrower) and shown at 288px with `scale`. That rest `scale` is never animated, so resizing the window can't make it jiggle. On hover, `transform: scale(1 / --hero-scale)` (the only animated part) brings it to full size, and the content below slides down with `transform: translateY` (the `body:has(.hero-image-wrap:hover)` rule). `index.js` keeps `--hero-scale` and `--hero-push` in sync with the window. The color reveal is a color copy fading in over a static grayscale copy. At 480px and below, the hero is static grayscale. In `style.css`, the hero's load fade-in rules must stay above its hover rules, or hover-off snaps instead of animating. Keep image files at about 3× their largest display width (hero = 1512px).
 
 **Focus:**
 ```css
@@ -406,6 +409,8 @@ All three case study pages share a single `assets/case.css` file. It has three s
 | `.split-grid` | Two-column flex layout (merged from showcase-grid + research-grid) |
 | `.split-col` | Column inside a split-grid (merged from showcase-item + research-item) |
 | `.col-image` | Flex-column image wrapper inside a split-col |
+| `.process-banner` | Case study process banner (logo, short message, "See process ↓" / "Hide process ↑"). Toggles `#process-content`, which is hidden by default. Behavior in `case-nav.js` |
+| `.playground.more-work` | "More work" cards at the bottom of each case study. Reuses the Playground markup; copied per page |
 | `.metric-row` | Row of metric/info cards (merged from impact-container + problems-grid) |
 | `.metric-card` | Individual card in a metric-row (merged from impact-card + problem-card) |
 | `.section-content` | Vertical content stack with 16px gap (process, prototypes, design subsections) |
