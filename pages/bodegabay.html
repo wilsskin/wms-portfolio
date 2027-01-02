@@ -44,8 +44,8 @@
       <a href="/" class="side-nav-back side-nav-link">
         <span class="side-nav-back-arrow">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M5.5 12.002H19" stroke="#6F6F6F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M10.9999 18.002C10.9999 18.002 4.99998 13.583 4.99997 12.0019C4.99996 10.4208 11 6.00195 11 6.00195" stroke="#6F6F6F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M5.5 12.002H19" stroke="#636363" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M10.9999 18.002C10.9999 18.002 4.99998 13.583 4.99997 12.0019C4.99996 10.4208 11 6.00195 11 6.00195" stroke="#636363" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </span>
         Back
@@ -171,15 +171,15 @@
     <!-- Product Comparison Section -->
     <section class="product-comparison-section">
       <div class="container">
-        <div class="comparison-container">
+        <div class="surface-card split-grid comparison-container">
           <div class="comparison-column">
-            <p class="paragraph-global color-black text-bold">Before: <span style="color: #6F6F6F;">no value proposition or storytelling</span></p>
+            <p class="paragraph-global color-black text-bold">Before: <span style="color: var(--color-text-secondary);">no value proposition or storytelling</span></p>
             <div class="comparison-image bbl-comparison before-image">
-              <img src="../assets/media/bodegabay/bbl-before.webp" alt="Screenshot of the previous Bodega Bay Lavender homepage with minimal messaging and little product storytelling" class="comparison-img bbl-comparison-img img-block"/>
+              <img src="../assets/media/bodegabay/bbl-before.webp" alt="Screenshot of the previous Bodega Bay Lavender homepage with minimal messaging and little product storytelling" class="comparison-img bbl-comparison-img img-block img-outdated"/>
             </div>
           </div>
           <div class="comparison-column">
-            <p class="paragraph-global color-black text-bold">After: <span style="color: #6F6F6F;">highlights lavender benefits, brand</span></p>
+            <p class="paragraph-global color-black text-bold">After: <span style="color: var(--color-text-secondary);">highlights lavender benefits, brand</span></p>
             <div class="comparison-image bbl-comparison after-image">
               <img src="../assets/media/bodegabay/bbl-after.webp" alt="Screenshot of the redesigned Bodega Bay Lavender homepage featuring lavender benefits, product categories, and calls to shop" class="comparison-img bbl-comparison-img img-block"/>
             </div>
@@ -205,16 +205,37 @@
         <div class="split-grid">
           <div class="split-col">
             <figure class="col-image">
-              <img src="../assets/media/bodegabay/bbl-problem-1.webp" alt="Screenshot of the old Bodega Bay Lavender shop page with a basic product listing and limited browsing guidance" class="bbl-problem-image"/>
+              <img src="../assets/media/bodegabay/bbl-problem-1.webp" alt="Screenshot of the old Bodega Bay Lavender shop page with a basic product listing and limited browsing guidance" class="split-img img-outdated" width="900" height="529"/>
+              <figcaption class="caption-global image-caption color-black">Before: <span style="color: var(--color-text-secondary);">Shop</span></figcaption>
             </figure>
+            <div class="icon-points">
+              <div class="icon-point">
+                <img src="../assets/media/jumbocode/thumbsdown.svg" alt="" class="icon-point-icon" width="20" height="20"/>
+                <p class="caption-global">No reviews or product benefits shown</p>
+              </div>
+              <div class="icon-point">
+                <img src="../assets/media/jumbocode/thumbsdown.svg" alt="" class="icon-point-icon" width="20" height="20"/>
+                <p class="caption-global">Cluttered layout with empty categories</p>
+              </div>
+            </div>
           </div>
           <div class="split-col">
             <figure class="col-image">
-              <img src="../assets/media/bodegabay/bbl-problem-2.webp" alt="Screenshot of the old Bodega Bay Lavender About page with text-heavy content and few paths back to products" class="bbl-problem-image"/>
+              <img src="../assets/media/bodegabay/bbl-problem-2.webp" alt="Screenshot of the old Bodega Bay Lavender About page with text-heavy content and few paths back to products" class="split-img img-outdated" width="900" height="529"/>
+              <figcaption class="caption-global image-caption color-black">Before: <span style="color: var(--color-text-secondary);">About</span></figcaption>
             </figure>
+            <div class="icon-points">
+              <div class="icon-point">
+                <img src="../assets/media/jumbocode/thumbsdown.svg" alt="" class="icon-point-icon" width="20" height="20"/>
+                <p class="caption-global">Plain blocks of text, no visual story</p>
+              </div>
+              <div class="icon-point">
+                <img src="../assets/media/jumbocode/thumbsdown.svg" alt="" class="icon-point-icon" width="20" height="20"/>
+                <p class="caption-global">No clear path to shop products</p>
+              </div>
+            </div>
           </div>
         </div>
-        <figcaption class="caption-global image-caption image-caption-full">The old shop and about pages didn't encourage shopping</figcaption>
       </div>
     </section>
 
@@ -232,7 +253,7 @@
     <!-- Goals Container Section -->
     <section class="goals-section">
       <div class="container">
-        <div class="goals-container">
+        <div class="surface-card goals-container">
           <h3 class="subtitle-global color-grey">How might we gain shopper trust and encourage them to purchase lavender products from Bodega Bay Lavender?
           </h3>
         </div>
@@ -256,7 +277,7 @@
     <!-- Solution Showcase Section -->
     <section class="solution-showcase-section">
       <div class="container">
-        <div class="solution-card">
+        <div class="surface-card solution-card">
           <div class="solution-title-wrapper">
             <h3 class="caption-global caption-primary solution-title">01 - Homepage</h3>
             <div class="summary-status">
@@ -276,9 +297,9 @@
       </div>
     </section>
 
-    <section class="solution-showcase-section" style="margin-top: 64px;">
+    <section class="solution-showcase-section">
       <div class="container">
-        <div class="solution-card">
+        <div class="surface-card solution-card">
           <div class="solution-title-wrapper">
             <h3 class="caption-global caption-primary solution-title">02 - Shop Page</h3>
             <div class="summary-status">
@@ -298,9 +319,9 @@
       </div>
     </section>
 
-    <section class="solution-showcase-section" style="margin-top: 64px;">
+    <section class="solution-showcase-section">
       <div class="container">
-        <div class="solution-card">
+        <div class="surface-card solution-card">
           <div class="solution-title-wrapper">
             <h3 class="caption-global caption-primary solution-title">03 - Stay With Us</h3>
             <div class="summary-status">
@@ -326,38 +347,36 @@
       <div class="playground-header">
         <h2 class="subtitle-global">More work</h2>
       </div>
-      <div class="playground-grid">
-        <div class="playground-row playground-row-pair">
-            <a href="/cargurus" class="playground-card-link">
-              <article class="playground-card">
-                <div class="playground-card-image playground-card-thumb shadow-thumbnail">
-                  <img src="../assets/media/index/cg-thumbnail.webp" alt="CarGurus finance calculator preview" width="2200" height="1238" loading="lazy" decoding="async" />
-                </div>
-                <div class="playground-card-text">
-                  <p class="playground-card-title">CarGurus<svg class="link-out-arrow link-out-arrow--right" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5.5 12.002H19" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.9999 18.002C10.9999 18.002 4.99998 13.583 4.99997 12.0019C4.99996 10.4208 11 6.00195 11 6.00195" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
-                  <p class="paragraph-global">Finance calculator for 45M+ monthly buyers</p>
-                </div>
-              </article>
-            </a>
-            <a href="/jumbocode" class="playground-card-link">
-              <article class="playground-card">
-                <div class="playground-card-image playground-card-thumb shadow-thumbnail">
-                  <img src="../assets/media/index/jc-thumbnail.webp" alt="Tufts JumboCode website preview" width="2200" height="1238" loading="lazy" decoding="async" />
-                </div>
-                <div class="playground-card-text">
-                  <p class="playground-card-title">JumboCode<svg class="link-out-arrow link-out-arrow--right" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5.5 12.002H19" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.9999 18.002C10.9999 18.002 4.99998 13.583 4.99997 12.0019C4.99996 10.4208 11 6.00195 11 6.00195" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
-                  <p class="paragraph-global">New website to showcase club impact</p>
-                </div>
-              </article>
-            </a>
-        </div>
+      <div class="split-grid">
+          <a href="/cargurus" class="playground-card-link">
+            <article class="playground-card">
+              <div class="playground-card-image playground-card-thumb border-interactive">
+                <img src="../assets/media/index/cg-thumbnail.webp" alt="CarGurus finance calculator preview" width="2200" height="1238" loading="lazy" decoding="async" />
+              </div>
+              <div class="playground-card-text">
+                <p class="playground-card-title">CarGurus<svg class="link-out-arrow link-out-arrow--right" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5.5 12.002H19" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.9999 18.002C10.9999 18.002 4.99998 13.583 4.99997 12.0019C4.99996 10.4208 11 6.00195 11 6.00195" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
+                <p class="paragraph-global">Finance calculator for 45M+ monthly buyers</p>
+              </div>
+            </article>
+          </a>
+          <a href="/jumbocode" class="playground-card-link">
+            <article class="playground-card">
+              <div class="playground-card-image playground-card-thumb border-interactive">
+                <img src="../assets/media/index/jc-thumbnail.webp" alt="Tufts JumboCode website preview" width="2200" height="1238" loading="lazy" decoding="async" />
+              </div>
+              <div class="playground-card-text">
+                <p class="playground-card-title">JumboCode<svg class="link-out-arrow link-out-arrow--right" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5.5 12.002H19" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.9999 18.002C10.9999 18.002 4.99998 13.583 4.99997 12.0019C4.99996 10.4208 11 6.00195 11 6.00195" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
+                <p class="paragraph-global">New website to showcase club impact</p>
+              </div>
+            </article>
+          </a>
       </div>
     </div>
   </section>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div class="footer-left">© 2026 Wilson Skinner</div>
+      <div class="footer-left">© 2027 Wilson Skinner</div>
       <div class="footer-right">
         <a href="mailto:w0skinner@gmail.com" class="icon-link-svg" aria-label="Email" target="_blank" rel="noopener noreferrer">
           <svg width="28" height="28" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M20.1654 5.49996C20.1654 4.49163 19.3404 3.66663 18.332 3.66663H3.66536C2.65703 3.66663 1.83203 4.49163 1.83203 5.49996V16.5C1.83203 17.5083 2.65703 18.3333 3.66536 18.3333H18.332C19.3404 18.3333 20.1654 17.5083 20.1654 16.5V5.49996ZM18.332 5.49996L10.9987 10.0833L3.66536 5.49996H18.332ZM18.332 16.5H3.66536V7.33329L10.9987 11.9166L18.332 7.33329V16.5Z" fill="currentColor"/></svg>

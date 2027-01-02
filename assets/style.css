@@ -39,9 +39,10 @@ body {
 /* 2. Design system tokens */
 :root {
   --color-bg: #F8F8F8;
-  --color-text-primary: #000000;
-  --color-text-secondary: #6F6F6F;
-  --color-border-light: #CCCCCC;
+  /* Text: solid equivalents of black at 95 / 60% opacity on --color-bg */
+  --color-text-primary: #0C0C0C;   /* 95%: headings, emphasis, active + hover states */
+  --color-text-secondary: #636363; /* 60%: body text, captions, inactive nav */
+  --color-border-light: #CCCCCC;   /* Static: dividers, frames on the page background */
   --color-surface: #F0F0F0;        /* Component card backgrounds */
   --color-border-subtle: #EBEBEB;  /* Borders within surface-colored areas */
   --spacing-unit: 8px;
@@ -51,6 +52,17 @@ body {
   --radius-lg: 16px;
   --shadow-light: 0 1px 3px rgba(0,0,0,0.1);
   --shadow-medium: 0 4px 8px rgba(0,0,0,0.15);
+  /* Clickable card outline: a faint see-through edge (first layer) + soft depth.
+     Hover: same shadow, every layer 2 points darker (values from jakub.kr).
+     Used by .border-interactive */
+  --shadow-border:
+    0 0 0 1px rgba(0, 0, 0, 0.06),
+    0 1px 2px -1px rgba(0, 0, 0, 0.06),
+    0 2px 4px 0 rgba(0, 0, 0, 0.04);
+  --shadow-border-hover:
+    0 0 0 1px rgba(0, 0, 0, 0.08),
+    0 1px 2px -1px rgba(0, 0, 0, 0.08),
+    0 2px 4px 0 rgba(0, 0, 0, 0.06);
   /* Thumbnail card: three-layer border shadow. Hover bumps alpha on all layers. */
   --shadow-thumbnail:
     0 0 0 1px rgba(0, 0, 0, 0.06),
@@ -993,6 +1005,24 @@ html.ready .hero-inner .hero-image-wrap {
   box-shadow: var(--shadow-thumbnail-hover);
 }
 
+/* Clickable card outline, drawn with a shadow instead of a border. Darkens on
+   hover / keyboard focus; hovering anywhere on a playground card triggers it. */
+.border-interactive {
+  border: none;
+  box-shadow: var(--shadow-border);
+  transition: box-shadow 0.4s cubic-bezier(0.33, 1, 0.68, 1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .border-interactive:hover,
+  .playground-card-link:hover .border-interactive { box-shadow: var(--shadow-border-hover); }
+}
+.border-interactive:focus-visible,
+.playground-card-link:focus-visible .border-interactive { box-shadow: var(--shadow-border-hover); }
+/* High contrast mode removes shadows, so use a real border there */
+@media (forced-colors: active) {
+  .border-interactive { border: 1px solid; }
+}
+
 /* Entrance: fade + rise once the image is decoded (JS adds .loaded).
    Matched durations and a symmetric opacity curve so the gesture reads
    as one smooth arrival rather than a front-loaded pop. */
@@ -1049,6 +1079,18 @@ html.ready .hero-inner .hero-image-wrap {
 
 /* See project link matches sidebar nav styling */
 
+/* Two images side by side: the one container for every pair on the site
+   (Playground, "More work", before/after, problem + research images).
+   Gap: 32px, then 24px at 768px and below (the token shrinks).
+   Stays side by side until 480px, then stacks into one column. */
+.split-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-medium);
+  width: 100%;
+  max-width: 768px;
+}
+
 /* 8b. Playground section (Figma 4873:346) */
 .playground {
   padding-top: var(--spacing-section);
@@ -1060,34 +1102,6 @@ html.ready .hero-inner .hero-image-wrap {
 }
 
 
-.playground-grid {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-large);
-  align-items: flex-start;
-  width: 100%;
-}
-
-.playground-row {
-  display: flex;
-  width: 100%;
-  align-items: flex-start;
-}
-
-.playground-row-pair {
-  flex-direction: row;
-  flex-wrap: nowrap;
-  gap: 24px;
-}
-
-.playground-row-pair .playground-card-link {
-  flex: 1 1 0;
-  min-width: 0;
-}
-
-.playground-row-single {
-  justify-content: flex-start;
-}
 .playground-card-link {
   display: block;
   color: inherit;
@@ -1124,6 +1138,30 @@ html.ready .hero-inner .hero-image-wrap {
   display: block;
 }
 
+/* Hover: same inside vignette as the large cards (.work-preview-frame::after),
+   but gentler for the smaller images. Two layers, so one rule suits any image:
+   ::before = faint normal shadow, so even white images respond a little
+   ::after  = soft-light blend, which darkens colors but barely touches
+              near-white (plain black turns light images a dingy grey) */
+.playground-card-image { isolation: isolate; } /* keep the blend inside the card */
+.playground-card-image::before,
+.playground-card-image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(ellipse farthest-corner at center, transparent 45%, rgba(0, 0, 0, var(--vignette)) 100%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s cubic-bezier(0.33, 1, 0.68, 1);
+}
+.playground-card-image::before { --vignette: 0.04; }
+.playground-card-image::after { --vignette: 0.2; mix-blend-mode: soft-light; }
+@media (hover: hover) and (pointer: fine) {
+  .playground-card-image:hover::before,
+  .playground-card-image:hover::after { opacity: 1; }
+}
+
 .playground-card-text {
   display: flex;
   flex-direction: column;
@@ -1148,6 +1186,7 @@ html.ready .hero-inner .hero-image-wrap {
   width: 22px;
   height: 22px;
   transform: rotate(135deg);
+  transition: translate 0.3s cubic-bezier(0.33, 1, 0.68, 1);
 }
 
 .link-out-arrow path {
@@ -1157,6 +1196,14 @@ html.ready .hero-inner .hero-image-wrap {
 /* Internal links (case study "More work" cards): same arrow, pointing right → */
 .link-out-arrow--right {
   transform: scaleX(-1);
+}
+
+/* Hovering the card text nudges the arrow 4px the way it points (same distance
+   and timing as "View →"). "translate" is separate from "transform", so it
+   moves in screen directions and leaves the arrow's rotation alone. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .playground-card-text:hover .link-out-arrow { translate: 2.83px -2.83px; } /* 4px diagonally */
+  .playground-card-text:hover .link-out-arrow--right { translate: 4px 0; }
 }
 
 
@@ -1320,8 +1367,6 @@ html.from-case.ready .side-nav-links > :nth-child(3) { transition-delay: 80ms; }
   .about-exp-column { max-width: none; }
   .design-process-grid { grid-template-columns: 1fr 1fr; }
   .about-interests-caption { display: none; }
-  .playground-row-pair { flex-direction: column; gap: var(--spacing-large); }
-  .playground-row-pair .playground-card-link { max-width: none; }
   .site-footer {padding: 144px 0 64px;}
   /* Main project cards match the smaller playground card radius */
   .work-preview,
@@ -1344,6 +1389,7 @@ html.from-case.ready .side-nav-links > :nth-child(3) { transition-delay: 80ms; }
     --type-size-body: 14px;
     --side-padding: 16px;
   }
+  .split-grid { grid-template-columns: minmax(0, 1fr); } /* stack */
   .design-process-grid { grid-template-columns: 1fr; }
   .about-interests-photos { grid-template-columns: 1fr; }
   .about-interests-photo { cursor: pointer; -webkit-tap-highlight-color: transparent; }

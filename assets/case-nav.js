@@ -80,10 +80,15 @@
         window.removeEventListener('scroll', onFirstScroll);
         sectionsContainer.classList.add('revealed');
 
-        // Stagger each item's transition
+        // Same animation as the homepage links sliding back in
+        // (html.from-case in style.css); keep the two in sync
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         items.forEach((item, i) => {
-          const delay = i * 60; // 60ms stagger
-          item.style.transition = `opacity 350ms cubic-bezier(0.25, 0, 0, 1) ${delay}ms, transform 350ms cubic-bezier(0.25, 0, 0, 1) ${delay}ms, color 0.2s ease`;
+          const delay = i * 40; // 40ms stagger
+          const ease = 'cubic-bezier(0.33, 1, 0.68, 1)';
+          item.style.transition = reduceMotion
+            ? 'none'
+            : `opacity 250ms ${ease} ${delay}ms, transform 250ms ${ease} ${delay}ms, color 0.2s ${ease}`;
         });
       }, { passive: true });
     }
@@ -139,7 +144,7 @@
     function setOpen(open) {
       content.hidden = !open;
       banner.setAttribute('aria-expanded', String(open));
-      if (label) label.textContent = open ? 'Hide process' : 'See process';
+      if (label) label.textContent = open ? 'Hide process' : 'Show process';
       // Side nav "Process" link only shows while the process is expanded
       if (navLink) navLink.hidden = !open;
       if (open && !reduceMotion) {

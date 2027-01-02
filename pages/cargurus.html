@@ -44,8 +44,8 @@
       <a href="/" class="side-nav-back side-nav-link">
         <span class="side-nav-back-arrow">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M5.5 12.002H19" stroke="#6F6F6F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M10.9999 18.002C10.9999 18.002 4.99998 13.583 4.99997 12.0019C4.99996 10.4208 11 6.00195 11 6.00195" stroke="#6F6F6F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M5.5 12.002H19" stroke="#636363" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M10.9999 18.002C10.9999 18.002 4.99998 13.583 4.99997 12.0019C4.99996 10.4208 11 6.00195 11 6.00195" stroke="#636363" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </span>
         Back
@@ -183,11 +183,11 @@
         <div class="calc-compare">
           <div class="calc-compare-row">
             <div class="calc-col">
-              <p class="calc-note">Old: <span style="color: #6F6F6F;">generic and simple</span></p>
+              <p class="calc-note">Old: <span style="color: var(--color-text-secondary);">generic and simple</span></p>
               <img src="../assets/media/cargurus/old-calc.webp" alt="CarGurus old calculator" class="calc-frame old img-block"/>
             </div>
             <div class="calc-col">
-              <p class="calc-note">New: <span style="color: #6F6F6F;">detailed and customizable</span></p>
+              <p class="calc-note">New: <span style="color: var(--color-text-secondary);">detailed and customizable</span></p>
               <img src="../assets/media/cargurus/new-calc.webp" alt="CarGurus new finance calculator" class="calc-frame img-block"/>
             </div>
           </div>
@@ -212,16 +212,37 @@
         <div class="split-grid">
           <div class="split-col">
             <figure class="col-image">
-              <img src="../assets/media/cargurus/buyers-order1.webp" alt="Car buyer order sheet" class="showcase-img-cg img-block"/>
+              <img src="../assets/media/cargurus/buyers-order1.webp" alt="Car buyer order sheet" class="split-img" width="870" height="1028"/>
+              <figcaption class="caption-global image-caption color-black">Paperwork: <span style="color: var(--color-text-secondary);">Sales Worksheet</span></figcaption>
             </figure>
+            <div class="icon-points">
+              <div class="icon-point">
+                <img src="../assets/media/jumbocode/thumbsdown.svg" alt="" class="icon-point-icon" width="20" height="20"/>
+                <p class="caption-global">No taxes, fees, or total cost shown</p>
+              </div>
+              <div class="icon-point">
+                <img src="../assets/media/jumbocode/thumbsdown.svg" alt="" class="icon-point-icon" width="20" height="20"/>
+                <p class="caption-global">Payment options scribbled in the margins</p>
+              </div>
+            </div>
           </div>
           <div class="split-col">
             <figure class="col-image">
-              <img src="../assets/media/cargurus/buyers-order2.webp" alt="Car buyer order sheet" class="showcase-img-cg img-block"/>
+              <img src="../assets/media/cargurus/buyers-order2.webp" alt="Car buyer order sheet" class="split-img" width="870" height="1028"/>
+              <figcaption class="caption-global image-caption color-black">Paperwork: <span style="color: var(--color-text-secondary);">Loan Terms</span></figcaption>
             </figure>
+            <div class="icon-points">
+              <div class="icon-point">
+                <img src="../assets/media/jumbocode/thumbsdown.svg" alt="" class="icon-point-icon" width="20" height="20"/>
+                <p class="caption-global">Filled with dense financial jargon</p>
+              </div>
+              <div class="icon-point">
+                <img src="../assets/media/jumbocode/thumbsdown.svg" alt="" class="icon-point-icon" width="20" height="20"/>
+                <p class="caption-global">Key costs split across separate tables</p>
+              </div>
+            </div>
           </div>
         </div>
-        <figcaption class="caption-global image-caption image-caption-full">Confusing buyer's order sheets led to overwhelmed buyers</figcaption>
       </div>
     </section>
 
@@ -231,7 +252,7 @@
         <h2 class="caption-global section-title">GOAL</h2>
         <div class="text-container">
           <h3 class="subtitle-global">Design a new CG mobile app feature that empowers buyers at dealerships</h3>
-          <p class="paragraph-global">Based on CarGurus internal research and conversations with recent buyers, we decided to focus on improving information transparency surrounding financing and hidden fees. We also had to ensure our solution didn’t jeapordize dealers’ relationships with CarGurus.</p>
+          <p class="paragraph-global">Based on CarGurus internal research and conversations with recent buyers, we decided to focus on improving information transparency surrounding financing and hidden fees. We also had to ensure our solution didn’t jeopardize dealers’ relationships with CarGurus.</p>
         </div>
       </div>
     </section>
@@ -239,7 +260,7 @@
     <!-- Goals Container Section -->
     <section class="goals-section">
       <div class="container">
-        <div class="goals-container">
+        <div class="surface-card goals-container">
           <h3 class="subtitle-global color-grey">How might we improve the CarGurus app experience on the lot without jeopardizing CG's relationship with dealerships?</h3>
         </div>
       </div>
@@ -262,7 +283,7 @@
     <!-- Solution Showcase Section -->
     <section class="solution-showcase-section">
       <div class="container">
-        <div class="solution-layout">
+        <div class="surface-card solution-layout">
           <div class="solution-text">
             <h3 class="subtitle-global solution-subtitle-cg">Input your personal finance info</h3>
             <ul class="solution-bullets">
@@ -271,14 +292,14 @@
               <li>Experiment with different inputs to see how they affect total and monthly cost</li>
             </ul>
           </div>
-          <img src="../assets/media/cargurus/cg-thumbnail1.webp" alt="CarGurus finance calculator - finance info screen" class="solution-img solution-img-cg" width="257" height="442"/>
+          <img src="../assets/media/cargurus/cg-thumbnail1.webp" alt="CarGurus finance calculator - finance info screen" class="solution-img-cg" width="257" height="442"/>
         </div>
       </div>
     </section>
 
-    <section class="solution-showcase-section" style="padding-top: 64px;">
+    <section class="solution-showcase-section">
       <div class="container">
-        <div class="solution-layout">
+        <div class="surface-card solution-layout">
           <div class="solution-text">
             <h3 class="subtitle-global solution-subtitle-cg">Anticipate hidden costs and add-ons</h3>
             <ul class="solution-bullets">
@@ -287,14 +308,14 @@
               <li>Build trust with dealers and reduce stress during the buying process              </li>
             </ul>
           </div>
-          <img src="../assets/media/cargurus/cg-thumbnail2.webp" alt="CarGurus finance calculator - cost breakdown screen" class="solution-img solution-img-cg" width="257" height="442"/>
+          <img src="../assets/media/cargurus/cg-thumbnail2.webp" alt="CarGurus finance calculator - cost breakdown screen" class="solution-img-cg" width="257" height="442"/>
         </div>
       </div>
     </section>
 
-    <section class="solution-showcase-section" style="padding-top: 64px;">
+    <section class="solution-showcase-section">
       <div class="container">
-        <div class="solution-layout">
+        <div class="surface-card solution-layout">
           <div class="solution-text">
             <h3 class="subtitle-global solution-subtitle-cg">Feel confident on-the-lot</h3>
             <ul class="solution-bullets">
@@ -303,7 +324,7 @@
               <li>Reduce decision fatigue and arrive to the dealership with confidence </li>
             </ul>
           </div>
-          <img src="../assets/media/cargurus/cg-thumbnail3.webp" alt="CarGurus finance calculator - estimate summary screen" class="solution-img solution-img-cg" width="257" height="442"/>
+          <img src="../assets/media/cargurus/cg-thumbnail3.webp" alt="CarGurus finance calculator - estimate summary screen" class="solution-img-cg" width="257" height="442"/>
         </div>
       </div>
     </section>
@@ -315,10 +336,10 @@
     <button type="button" class="process-banner" aria-expanded="false" aria-controls="process-content">
       <img src="../assets/media/icons/cg_logo.png" alt="" class="process-banner-logo" width="40" height="40" />
       <span class="process-banner-text text-container">
-          <span class="process-banner-title">I hope you enjoyed this project overview :)</span>
-          <span class="process-banner-sub paragraph-global">To learn more read the process section</span>
+          <span class="process-banner-title text-bold">Thanks for reading my CarGurus project!</span>
+          <span class="process-banner-sub paragraph-global">To learn more check out the process section</span>
         </span>
-      <span class="process-banner-link"><span class="process-banner-label">See process</span><span class="process-banner-arrow-wrap"><svg class="process-banner-arrow" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5.5 12.002H19" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.9999 18.002C10.9999 18.002 4.99998 13.583 4.99997 12.0019C4.99996 10.4208 11 6.00195 11 6.00195" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+      <span class="process-banner-link"><span class="process-banner-label">Show process</span></span>
     </button>
   </div>
 </section>
@@ -338,7 +359,7 @@
 
 <section class="goals-section">
   <div class="container">
-    <div class="goals-container">
+    <div class="surface-card goals-container">
       <h3 class="subtitle-global color-grey">“Between the taxes, fees, and dealer add-ons, I had no idea what the real price was. I wish there was a way to see it all clearly without having to ask a million questions”</h3>
       <p class="caption-global quote-attrib">– Car Buyer Interviewee</p>
     </div>
@@ -355,13 +376,13 @@
         <div class="split-grid spacing-small">
           <div class="split-col">
             <figure class="col-image">
-              <img src="../assets/media/cargurus/buyers-order2.webp" alt="Car buyer order sheet" class="showcase-img-cg img-block"/>
+              <img src="../assets/media/cargurus/buyers-order2.webp" alt="Car buyer order sheet" class="split-img" width="870" height="1028" loading="lazy" decoding="async"/>
               <figcaption class="caption-global image-caption">Buyer's order sheets scatter important information</figcaption>
             </figure>
           </div>
           <div class="split-col">
             <figure class="col-image">
-              <img src="../assets/media/cargurus/me-ayat.webp" alt="Onsite research at dealership" class="showcase-img-cg img-block" style="border:none;"/>
+              <img src="../assets/media/cargurus/me-ayat.webp" alt="Onsite research at dealership" class="split-img" width="870" height="1028" loading="lazy" decoding="async"/>
               <figcaption class="caption-global image-caption">Me and a teammate conducting onsite research!</figcaption>
             </figure>
           </div>
@@ -378,7 +399,7 @@
     </div>
         <div class="spacing-small" style="padding: 8px 48px 32px 48px; background: #FFFFFF; width: 100%; border-radius: 8px;">
           <figure class="figma-structure-image" style="gap: 0px;">
-            <img src="../assets/media/cargurus/painpoints.webp" alt="Car buyer pain points journey map" class="figma-structure-img img-block" />
+            <img src="../assets/media/cargurus/painpoints.webp" alt="Car buyer pain points journey map" class="figma-structure-img img-block" width="1530" height="498" loading="lazy" decoding="async"/>
           </figure>
         </div>
         <figcaption class="caption-global image-caption">Buyer pain points across the car buying process</figcaption>
@@ -397,7 +418,7 @@
       </div>
     </div>
     <figure class="figma-structure-image" style="gap: 0px;">
-      <img src="../assets/media/cargurus/lo-fi.webp" alt="CarGurus concept sketches" class="figma-structure-img img-block"/>
+      <img src="../assets/media/cargurus/lo-fi.webp" alt="CarGurus concept sketches" class="figma-structure-img img-block" width="1673" height="851" loading="lazy" decoding="async"/>
       <figcaption class="caption-global image-caption">Sketches from our initial exploration</figcaption>
     </figure>
   </div>
@@ -411,7 +432,7 @@
       <p class="paragraph-global">By informally testing with buyers and pitching to CarGurus, we discovered which concepts resonated with users. We mapped our findings onto an impact vs effort analysis and selected 3 concepts to build out in Figma.</p>
     </div>
     <div class="comp-row">
-      <img src="../assets/media/cargurus/9-concepts.png" alt="CarGurus 9 concept exploration" class="comp-image img-block"/>
+      <img src="../assets/media/cargurus/9-concepts.png" alt="CarGurus 9 concept exploration" class="comp-image img-block" width="1200" height="1079" loading="lazy" decoding="async"/>
       <div class="comp-columns">
         <div class="comp-list">
           <div class="comp-item">
@@ -465,18 +486,18 @@
       <h3 class="subtitle-global">User testing showed the Finance Calculator was most effective</h3>
       <p class="paragraph-global">I built low-fi interactive flows in Figma and tested them with 6 participants. Feedback showed the Finance Calculator gave buyers the greatest clarity and confidence, so we chose it as the key feature to prototype.</p>
     </div>
-        <div class="solution-grid-frame">
+        <div class="surface-card solution-grid-frame">
           <div class="solution-image-grid">
             <div class="solution-item">
-              <img src="../assets/media/cargurus/proto-1.webp" alt="CarGurus Deal-O-Meter prototype" class="solution-img" style="opacity: 0.45;"/>
+              <img src="../assets/media/cargurus/proto-1.webp" alt="CarGurus Deal-O-Meter prototype" class="solution-img" style="opacity: 0.45;" width="723" height="1440" loading="lazy" decoding="async"/>
               <p class="caption-global solution-caption" style="text-align: center;">Deal-O-Meter</p>
             </div>
             <div class="solution-item">
-              <img src="../assets/media/cargurus/proto-2.webp" alt="CarGurus finance calculator prototype" class="solution-img"/>
+              <img src="../assets/media/cargurus/proto-2.webp" alt="CarGurus finance calculator prototype" class="solution-img" width="723" height="1440" loading="lazy" decoding="async"/>
               <p class="caption-global solution-caption" style="text-align: center;">Finance Calculator</p>
             </div>
             <div class="solution-item">
-              <img src="../assets/media/cargurus/proto-3.webp" alt="CarGurus feature comparison prototype" class="solution-img" style="opacity: 0.45;"/>
+              <img src="../assets/media/cargurus/proto-3.webp" alt="CarGurus feature comparison prototype" class="solution-img" style="opacity: 0.45;" width="723" height="1440" loading="lazy" decoding="async"/>
               <p class="caption-global solution-caption" style="text-align: center;">Estimate Summary</p>
             </div>
           </div>
@@ -495,7 +516,7 @@
       </div>
     </div>
     <figure class="figma-structure-image" style="gap: 0px;">
-      <img src="../assets/media/cargurus/figma.webp" alt="CarGurus Figma iterations and prototype" class="figma-structure-img img-block"/>
+      <img src="../assets/media/cargurus/figma.webp" alt="CarGurus Figma iterations and prototype" class="figma-structure-img img-block" width="1800" height="1078" loading="lazy" decoding="async"/>
       <figcaption class="caption-global image-caption">My Figma iterations and prototype</figcaption>
     </figure>
   </div>
@@ -521,38 +542,36 @@
       <div class="playground-header">
         <h2 class="subtitle-global">More work</h2>
       </div>
-      <div class="playground-grid">
-        <div class="playground-row playground-row-pair">
-            <a href="/bodegabay" class="playground-card-link">
-              <article class="playground-card">
-                <div class="playground-card-image playground-card-thumb shadow-thumbnail">
-                  <img src="../assets/media/index/bbl-thumbnail.webp" alt="Bodega Bay Lavender online store preview" width="2200" height="1238" loading="lazy" decoding="async" />
-                </div>
-                <div class="playground-card-text">
-                  <p class="playground-card-title">Bodega Bay Lavender<svg class="link-out-arrow link-out-arrow--right" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5.5 12.002H19" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.9999 18.002C10.9999 18.002 4.99998 13.583 4.99997 12.0019C4.99996 10.4208 11 6.00195 11 6.00195" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
-                  <p class="paragraph-global">Rebuilt an online store to increase sales</p>
-                </div>
-              </article>
-            </a>
-            <a href="/jumbocode" class="playground-card-link">
-              <article class="playground-card">
-                <div class="playground-card-image playground-card-thumb shadow-thumbnail">
-                  <img src="../assets/media/index/jc-thumbnail.webp" alt="Tufts JumboCode website preview" width="2200" height="1238" loading="lazy" decoding="async" />
-                </div>
-                <div class="playground-card-text">
-                  <p class="playground-card-title">JumboCode<svg class="link-out-arrow link-out-arrow--right" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5.5 12.002H19" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.9999 18.002C10.9999 18.002 4.99998 13.583 4.99997 12.0019C4.99996 10.4208 11 6.00195 11 6.00195" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
-                  <p class="paragraph-global">New website to showcase club impact</p>
-                </div>
-              </article>
-            </a>
-        </div>
+      <div class="split-grid">
+          <a href="/bodegabay" class="playground-card-link">
+            <article class="playground-card">
+              <div class="playground-card-image playground-card-thumb border-interactive">
+                <img src="../assets/media/index/bbl-thumbnail.webp" alt="Bodega Bay Lavender online store preview" width="2200" height="1238" loading="lazy" decoding="async" />
+              </div>
+              <div class="playground-card-text">
+                <p class="playground-card-title">Bodega Bay Lavender<svg class="link-out-arrow link-out-arrow--right" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5.5 12.002H19" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.9999 18.002C10.9999 18.002 4.99998 13.583 4.99997 12.0019C4.99996 10.4208 11 6.00195 11 6.00195" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
+                <p class="paragraph-global">Rebuilt an online store to increase sales</p>
+              </div>
+            </article>
+          </a>
+          <a href="/jumbocode" class="playground-card-link">
+            <article class="playground-card">
+              <div class="playground-card-image playground-card-thumb border-interactive">
+                <img src="../assets/media/index/jc-thumbnail.webp" alt="Tufts JumboCode website preview" width="2200" height="1238" loading="lazy" decoding="async" />
+              </div>
+              <div class="playground-card-text">
+                <p class="playground-card-title">JumboCode<svg class="link-out-arrow link-out-arrow--right" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5.5 12.002H19" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.9999 18.002C10.9999 18.002 4.99998 13.583 4.99997 12.0019C4.99996 10.4208 11 6.00195 11 6.00195" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
+                <p class="paragraph-global">New website to showcase club impact</p>
+              </div>
+            </article>
+          </a>
       </div>
     </div>
   </section>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div class="footer-left">© 2026 Wilson Skinner</div>
+      <div class="footer-left">© 2027 Wilson Skinner</div>
       <div class="footer-right">
         <a href="mailto:w0skinner@gmail.com" class="icon-link-svg" aria-label="Email" target="_blank" rel="noopener noreferrer">
           <svg width="28" height="28" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M20.1654 5.49996C20.1654 4.49163 19.3404 3.66663 18.332 3.66663H3.66536C2.65703 3.66663 1.83203 4.49163 1.83203 5.49996V16.5C1.83203 17.5083 2.65703 18.3333 3.66536 18.3333H18.332C19.3404 18.3333 20.1654 17.5083 20.1654 16.5V5.49996ZM18.332 5.49996L10.9987 10.0833L3.66536 5.49996H18.332ZM18.332 16.5H3.66536V7.33329L10.9987 11.9166L18.332 7.33329V16.5Z" fill="currentColor"/></svg>

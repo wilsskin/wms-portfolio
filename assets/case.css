@@ -10,6 +10,14 @@
   display: block;
 }
 
+/* Grey card look: background, border and corners. Add alongside the class that
+   sets the card's own layout and padding (.solution-card, .goals-container...) */
+.surface-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+}
+
 /* Hero Case Section */
 .hero-case-section {
   padding-top: var(--spacing-xxlarge);
@@ -38,67 +46,10 @@
   background: var(--color-bg);
 }
 
-.summary-content {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 12px;
-  max-width: 768px;
-}
-
-.summary-left {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  flex: 1;
-  max-width: 504px;
-  text-align: left;
-}
-
-.summary-text-group {
-  flex-direction: column;
-  gap: 24px;
-}
-
-.summary-text-bold {
-  font-weight: 500;
-}
-
-.summary-impact-metrics {
-  display: flex;
-  flex-direction: row;
-  gap: 16px;
-  padding-top: 4px;
-  flex-wrap: wrap;
-}
-
-.impact-pill {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 12px;
-  border-radius: 8px;
-  font-size: var(--type-size-meta);
-  line-height: 1.33;
-  color: var(--color-text-primary);
-}
-
-.impact-pill-icon {
-  flex-shrink: 0;
-  width: 11.31px;
-  height: 13px;
-  display: block;
-  fill: none !important;
-}
-
-.impact-pill-icon path {
-  fill: none !important;
-}
-
 .summary-right {
   display: flex;
   flex-direction: row;
+  gap: var(--spacing-xsmall);
   justify-content: space-between;
   flex-shrink: 0;
   text-align: left;
@@ -139,16 +90,6 @@
   padding-bottom: 8px;
 }
 
-.visit-site-icon {
-  flex-shrink: 0;
-  width: 10px;
-  height: 10px;
-  display: inline-block;
-  transition: transform 0.3s cubic-bezier(0.33, 1, 0.68, 1),
-              color 0.3s cubic-bezier(0.33, 1, 0.68, 1);
-  vertical-align: middle;
-}
-
 /* Process Link */
 .process-link {
   text-decoration: underline;
@@ -162,19 +103,16 @@
   transition: color 0.3s cubic-bezier(0.33, 1, 0.68, 1);
 }
 
-/* Impact Section */
-.impact-spaced {
-  justify-content: space-between;
-  gap: 32px;
+/* Link hover: each page sets its own --accent (page-specific sections below) */
+.summary-status:hover .visit-site-link,
+.visit-site-link:hover,
+.process-link:hover .process-link-text {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
 }
+.process-link:hover { text-decoration-color: var(--accent); }
 
-.impact-spaced .metric-card {
-  width: auto;
-  flex: 0 0 auto;
-  min-width: 0;
-}
-
-/* Shared row for metric cards and problem cards */
+/* Row of short quotes (JumboCode research) */
 .metric-row {
   display: flex;
   justify-content: space-between;
@@ -183,7 +121,7 @@
   max-width: 768px;
 }
 
-/* Shared card for impact numbers and problem statements */
+/* One quote in a .metric-row */
 .metric-card {
   display: flex;
   flex-direction: column;
@@ -197,51 +135,13 @@
   font-weight: 400;
 }
 
-.impact-number {
-  font-weight: 500;
-  font-size: var(--type-size-heading);
-  line-height: 1.33;
-  margin: 0;
-}
-
-.impact-description {
-  font-weight: 400;
-  font-size: var(--type-size-body);
-  line-height: 1.4;
-  color: var(--color-text-primary);
-  margin: 0;
-}
-
-.impact-detail {
-  color: var(--color-text-secondary);
-  font-weight: 400;
-}
-
-@media (max-width: 850px) {
-  .impact-spaced {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 24px;
-  }
-
-  .impact-spaced .metric-card {
-    width: auto;
-    text-align: left;
-  }
-}
-
 /* Product Comparison Section */
 
+/* Grey card around a before/after pair. Add to a .split-grid, which handles
+   the two columns, gap and stacking (style.css) */
 .comparison-container {
-  display: flex;
-  justify-content: center;
-  gap: clamp(16px, 4vw, 32px);
-  width: 100%;
   margin-top: 48px;
   padding: clamp(16px, 4vw, 32px) clamp(16px, 4vw, 32px) 0 clamp(16px, 4vw, 32px);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border-subtle);
-  border-radius: 16px;
 }
 
 .comparison-column {
@@ -249,7 +149,6 @@
   flex-direction: column;
   align-items: center;
   gap: clamp(12px, 2vw, 16px);
-  flex: 1;
   min-width: 0;
 }
 
@@ -258,6 +157,7 @@
   max-width: none;
   aspect-ratio: 350 / 568;
   align-self: stretch;
+  margin-top: auto; /* keeps both images level when one label wraps to more lines */
 }
 
 .comparison-img {
@@ -301,11 +201,12 @@
 .tag-pill {
   font-size: var(--type-size-meta);
   font-weight: 400;
+  text-transform: uppercase;
   line-height: 1.33;
   letter-spacing: 0.01em;
   color: var(--color-text-secondary);
   background-color: var(--color-surface);
-  padding: 2px 4px;
+  padding: 4px 6px;
   display: inline-block;
   align-self: flex-start;
   margin: 0;
@@ -341,36 +242,11 @@
   background: var(--color-bg);
 }
 
-/* Problems grid / Info arch share the same base */
-.problems-grid-section,
-.info-arch-section {
-  padding: 0 0 var(--spacing-medium);
-  background: var(--color-bg);
-}
-
-.problem-icon {
-  width: 23.25px;
-  height: 23.25px;
-  color: var(--color-text-primary);
-  margin-bottom: 12px;
-}
-
-/* Problem Showcase */
-
-/* Shared two-column side-by-side grid (showcase, research, etc.) */
-.split-grid {
-  display: flex;
-  justify-content: space-between;
-  gap: clamp(24px, 6vw, 64px);
-  max-width: 768px;
-}
-
-/* Column within a split-grid */
+/* Column within a .split-grid (the grid itself is in style.css) */
 .split-col {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-small);
-  flex: 1;
+  gap: var(--spacing-xsmall);
   min-width: 0;
 }
 
@@ -380,108 +256,42 @@
   flex-direction: column;
 }
 
-.showcase-img {
+/* Problem and research images in a .split-grid. Keeps the natural shape;
+   --wide crops it to a browser-window shape. */
+.split-img {
+  display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 418 / 225;
   object-fit: cover;
-  border-radius: 8px;
-  display: block;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
 }
+.split-img--wide { aspect-ratio: 418 / 225; }
 
-.showcase-description {
+/* Old "before" screenshots: colors slightly muted, so they read as outdated.
+   0% = full color, 100% = black and white */
+.img-outdated { filter: grayscale(50%); }
+
+/* Icon points: small icon + short note, listed under an image's caption */
+.icon-points {
   display: flex;
   flex-direction: column;
+  gap: var(--spacing-xsmall);
+}
+.icon-point {
+  display: flex;
+  align-items: flex-start;
   gap: 12px;
-  width: 100%;
 }
-
-.description-card {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  padding: 16px 16.89px 16px 20px;
-  background: rgba(237, 76, 92, 0.05);
-  border: 1px solid var(--color-border-subtle);
-  border-radius: 8px;
-}
-
-.description-card.positive {
-  background: var(--color-surface);
-}
-
-.description-card.positive.black-thumbs {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border-subtle);
-}
-
-.description-icon {
-  width: 24px;
-  height: 24px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: var(--type-size-body);
+.icon-point-icon {
+  width: 20px;
+  height: 20px;
   flex-shrink: 0;
-}
-
-.description-icon img {
   background-color: transparent;
 }
 
-/* Bodega Bay problem images */
-.bbl-problem-image {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 900 / 529;
-  object-fit: contain;
-  border-radius: 8px;
-  display: block;
-}
-
-
 .goals-section {
   padding: 0;
-}
-
-.goals-grid {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-medium);
-  max-width: 768px;
-}
-
-.goal-card {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 16px;
-  width: 220px;
-  border-radius: 8px;
-}
-
-.goal-number {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  padding: 10px;
-  box-sizing: border-box;
-  border: 2px solid;
-  border-radius: 50%;
-  font-weight: 500;
-  font-size: var(--type-size-heading);
-  line-height: 1.33;
-}
-
-.goal-title {
-  font-weight: 500;
-  font-size: var(--type-size-meta);
-  line-height: 1.33;
-  color: var(--color-text-primary);
-  text-align: left;
-  margin: 0;
 }
 
 
@@ -490,11 +300,11 @@
   flex-direction: column;
   gap: 16px;
   padding: 32px clamp(16px, 4vw, 32px) 0 clamp(16px, 4vw, 32px);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border-subtle);
-  border-radius: 16px;
   max-width: 768px;
 }
+
+/* Space between stacked solution cards (64px, 48px on tablet/mobile) */
+.solution-showcase-section + .solution-showcase-section { padding-top: var(--spacing-large); }
 
 .solution-title-wrapper {
   display: flex;
@@ -517,14 +327,6 @@
 
 .solution-image {
   padding: 8px 0 0;
-}
-
-.solution-img {
-  width: 100%;
-  height: 400px;
-  object-fit: cover;
-  border-radius: 16px;
-  display: block;
 }
 
 .solution-video {
@@ -550,52 +352,8 @@
   gap: 16px;
 }
 
-/* Research Section */
-
-.research-img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 418 / 225;
-  object-fit: cover;
-  border-radius: 8px;
-  display: block;
-  border: 1px solid var(--color-border-light);
-}
-
-.research-description {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  width: 100%;
-}
-
-/* Info Architecture */
-
-.info-arch-image {
-  display: flex;
-  justify-content: center;
-  margin-top: var(--spacing-small);
-}
-
-.info-arch-img {
-  width: 100%;
-  max-width: 768px;
-  height: 225px;
-  object-fit: cover;
-  border-radius: 8px;
-  display: block;
-}
-
 /* Prototypes */
 .prototypes-section {
-  background: var(--color-bg);
-}
-
-/* Prototypes / Design showcase / Research images share the same base */
-.prototypes-grid-section,
-.design-showcase-section,
-.research-images-section {
-  padding: 0 0 var(--spacing-xlarge);
   background: var(--color-bg);
 }
 
@@ -682,30 +440,6 @@
   background: var(--color-bg);
 }
 
-
-.design-system-grid {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-medium);
-  max-width: 768px;
-}
-
-.design-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  width: 122px;
-}
-
-.color-swatch {
-  width: 122px;
-  height: 122px;
-  border: 1px solid var(--color-text-primary);
-  border-radius: var(--radius-lg);
-  margin-bottom: 8px;
-}
-
 /* Figma Structure */
 .figma-structure-section {
   background: var(--color-bg);
@@ -733,12 +467,6 @@
   margin-top: 8px;
 }
 
-.image-caption-full {
-  width: 100%;
-  max-width: 768px;
-  margin-top: 8px;
-}
-
 /* Section spacing utilities */
 .section-large { padding-top: var(--spacing-section); }
 .section-medium { padding-top: var(--spacing-xxlarge); }
@@ -746,7 +474,7 @@
 
 /* Process toggle: banner that shows/hides the process section (case-nav.js).
    Whole banner is the button; text uses the standard .text-container +
-   .paragraph-global pattern (504px max); right side uses the text-link + arrow pattern. */
+   .paragraph-global pattern (504px max); right side is a text link. */
 .process-banner {
   display: flex;
   align-items: center;
@@ -754,13 +482,19 @@
   width: 100%;
   padding: var(--spacing-small);
   background: var(--color-surface);
-  border: none;
+  border: 1px solid var(--color-border-subtle); /* same edge as the other grey cards */
   border-radius: var(--radius-lg);
   font: inherit;
   color: inherit;
   text-align: left;
   cursor: pointer;
+  transition: border-color 0.4s cubic-bezier(0.33, 1, 0.68, 1);
 }
+/* Clickable, so the edge gets a little darker on hover / keyboard focus */
+@media (hover: hover) and (pointer: fine) {
+  .process-banner:hover { border-color: #E0E0E0; }
+}
+.process-banner:focus-visible { border-color: #E0E0E0; }
 .process-banner-logo {
   width: 40px;
   height: 40px;
@@ -779,9 +513,6 @@
 }
 .process-banner-sub { display: block; }
 .process-banner-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
   flex-shrink: 0;
   margin-left: auto;
   white-space: nowrap;
@@ -789,28 +520,9 @@
   color: var(--color-text-secondary);
   transition: color 0.3s cubic-bezier(0.33, 1, 0.68, 1);
 }
-/* Same arrow + hover nudge as "View →": wrapper moves, svg is rotated
-   to point down (closed) / up (open) */
-.process-banner-arrow-wrap {
-  display: inline-flex;
-  align-items: center;
-  transition: transform 0.3s cubic-bezier(0.33, 1, 0.68, 1);
-}
-.process-banner-arrow {
-  display: block;
-  width: 22px;
-  height: 22px;
-  transform: rotate(-90deg);
-  transition: transform 0.3s cubic-bezier(0.33, 1, 0.68, 1);
-}
-.process-banner-arrow path { stroke: currentColor; }
-.process-banner[aria-expanded="true"] .process-banner-arrow { transform: rotate(90deg); }
-/* Hover the link itself (not the whole banner): text darkens, arrow nudges
-   4px in the direction it points */
+/* Hover the link itself (not the whole banner): text darkens */
 @media (hover: hover) and (pointer: fine) {
   .process-banner-link:hover { color: var(--color-text-primary); }
-  .process-banner-link:hover .process-banner-arrow-wrap { transform: translateY(4px); }
-  .process-banner[aria-expanded="true"] .process-banner-link:hover .process-banner-arrow-wrap { transform: translateY(-4px); }
 }
 .process-banner:focus-visible .process-banner-link { color: var(--color-text-primary); }
 
@@ -834,8 +546,6 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .process-content.is-revealing { animation: none; }
-  .process-banner-arrow,
-  .process-banner-arrow-wrap { transition: none; }
 }
 /* Mobile: smaller logo; link drops below the text, lined up with it */
 @media (max-width: 480px) {
@@ -857,79 +567,28 @@
   width: 100%;
 }
 
-/* ---- Global Responsive Breakpoints ---- */
+/* ---- Global Responsive Breakpoints ----
+   Layout only changes at 768px and 480px. (1032px is the one exception:
+   it's where the side nav swaps for the top nav.) */
 
-@media (max-width: 700px) {
-  .summary-content {
-    flex-direction: column;
-    gap: 28px;
-  }
-
-  .summary-left { max-width: 100%; }
-  .summary-right { width: 100%; }
-  .summary-impact-metrics { flex-wrap: wrap; }
-
+@media (max-width: 768px) {
   .metric-row {
     flex-direction: column;
     gap: var(--spacing-small);
   }
-
   .metric-card { width: 100%; }
-
-  .comparison-container {
-    flex-direction: column;
-    gap: var(--spacing-medium);
-    padding: var(--spacing-small) var(--spacing-medium);
-    padding-bottom: 0;
-  }
-
-  .comparison-image { width: 100%; }
-
-  .split-grid {
-    flex-direction: column;
-    gap: var(--spacing-large);
-    max-width: 400px;
-  }
-
-  .split-col { width: 100%; }
-
-  .showcase-img,
-  .showcase-description { width: 100%; }
-
-  .goals-grid {
-    flex-direction: column;
-    gap: var(--spacing-small);
-  }
-
-  .goal-card { width: 100%; }
-
-  .research-img,
-  .research-description { width: 100%; }
 
   .prototypes-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: clamp(8px, 2vw, 16px);
-    max-width: 100%;
-    width: 100%;
-    overflow: hidden;
   }
-
-  .iteration-row { flex-direction: column; gap: 16px; }
-
-  .design-system-grid { flex-wrap: wrap; gap: var(--spacing-small); }
-  .design-item { width: calc(50% - 12px); }
-}
-
-@media (max-width: 550px) {
-  .summary-right { flex-direction: column; gap: 16px; }
 }
 
 @media (max-width: 480px) {
+  .summary-right { flex-direction: column; gap: 16px; }
   .comparison-container { padding: 16px var(--spacing-small); padding-bottom: 0; }
   .solution-card { padding: var(--spacing-small) var(--spacing-medium) 0 var(--spacing-medium); }
-  .design-system-grid { flex-direction: column; gap: var(--spacing-small); }
-  .design-item { width: 100%; }
 }
 
 
@@ -938,43 +597,7 @@
    Add class="page-jumbocode" to <body> in jumbocode.html
    ========================================================= */
 
-.page-jumbocode .impact-number { color: #28A07E; }
-
-.page-jumbocode .impact-pill {
-  background: rgba(40, 160, 126, 0.15);
-  border: 1px solid rgba(40, 160, 126, 0.5);
-}
-
-.page-jumbocode .impact-pill-icon { color: #28A07E; }
-.page-jumbocode .visit-site-icon { color: #28A07E; }
-
-.page-jumbocode .goal-number {
-  border-color: #28A07E;
-  color: #28A07E;
-}
-
-.page-jumbocode .summary-status:hover .visit-site-link { color: #1E785E; text-decoration-color: #1E785E; }
-.page-jumbocode .visit-site-link:hover { color: #1E785E; text-decoration-color: #1E785E; }
-.page-jumbocode .process-link:hover .process-link-text { color: #238C6F; }
-.page-jumbocode .process-link:hover { text-decoration-color: #238C6F; }
-
-.page-jumbocode .description-card.positive {
-  border: 1px solid var(--color-border-subtle);
-}
-
-.impact-frame-jumbo {
-  background: #DBEEE9;
-  border-radius: 16px;
-  padding: 32px clamp(16px, 4vw, 48px);
-  border: 1px solid #28A07E;
-}
-
-@media (max-width: 850px) {
-  .impact-frame-jumbo {
-    width: fit-content;
-    margin: 0;
-  }
-}
+.page-jumbocode { --accent: #1E785E; }
 
 
 /* =========================================================
@@ -982,100 +605,15 @@
    Add class="page-cargurus" to <body> in cargurus.html
    ========================================================= */
 
-.page-cargurus .impact-number { color: #0079AF; }
-
-.page-cargurus .impact-pill {
-  background: rgba(0, 121, 175, 0.15);
-  border: 1px solid rgba(0, 121, 175, 0.5);
-}
-
-.page-cargurus .impact-pill-icon { color: #0079AF; }
-
-.page-cargurus .goal-number {
-  border-color: #0079AF;
-  color: #0079AF;
-}
-
-.page-cargurus .goal-card { border-color: #0079AF; }
-
-.page-cargurus .summary-status:hover .visit-site-link { color: #005A7F; text-decoration-color: #005A7F; }
-.page-cargurus .visit-site-link:hover { color: #005A7F; text-decoration-color: #005A7F; }
-.page-cargurus .summary-status:hover .visit-site-icon { color: #005A7F; }
-.page-cargurus .process-link:hover .process-link-text { color: #005A7F; }
-.page-cargurus .process-link:hover { text-decoration-color: #005A7F; }
-
-.page-cargurus .description-card.positive { border-color: #0079AF; }
-.page-cargurus .description-card.positive.black-thumbs { border-color: #55A0CE; }
-
-.page-cargurus .comp-accent { color: #0079AF; }
-
-
-.page-cargurus .problem-icon { width: 25px; height: 25px; }
-.page-cargurus .problem-icon img { width: 100%; height: 100%; object-fit: contain; }
+.page-cargurus { --accent: #005A7F; }
 
 /* CarGurus showcase image layout */
-.page-cargurus .split-grid {
-  justify-content: flex-start;
-  gap: var(--spacing-large);
-}
-
-.page-cargurus .split-col {
-  gap: var(--spacing-small);
-  flex: unset;
-  min-width: unset;
-}
-
 .page-cargurus .col-image { width: 100%; }
-
-.page-cargurus .showcase-img {
-  max-width: 100%;
-  aspect-ratio: unset;
-  border: 1px solid var(--color-surface);
-}
-
-.page-cargurus .showcase-description { width: 418px; }
-
-.showcase-img-cg {
-  width: 100%;
-  max-width: 100%;
-  height: auto;
-  aspect-ratio: 870 / 1028;
-  object-fit: cover;
-  border-radius: 8px;
-  display: block;
-  border: 1px solid var(--color-surface);
-}
-
-@media (max-width: 900px) {
-  .page-cargurus .split-grid {
-    flex-direction: row;
-    flex-wrap: nowrap;
-    gap: var(--spacing-small);
-    width: 100%;
-  }
-  .page-cargurus .split-col { flex: 1 1 0; min-width: 0; }
-  .page-cargurus .col-image { width: 100%; }
-}
-
-/* CarGurus impact frame */
-.impact-frame {
-  background: rgba(0, 121, 175, 0.1);
-  border-radius: 16px;
-  padding: 32px clamp(16px, 8vw, 48px);
-  border: 1px solid #0079AF;
-}
-
-@media (max-width: 850px) {
-  .impact-frame { width: fit-content; margin: 0; }
-}
 
 /* Goals container */
 .goals-container {
   max-width: 570px;
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border-subtle);
   padding: var(--spacing-medium);
-  border-radius: 16px;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -1127,7 +665,7 @@
 
 .calc-frame.old { max-width: 471px; }
 
-@media (max-width: 600px) {
+@media (max-width: 768px) {
   .calc-compare { padding: 24px 16px; }
   .calc-compare-row { gap: 12px; }
   .calc-frame { max-width: 42vw; }
@@ -1135,7 +673,7 @@
   .calc-note { max-width: 220px; font-weight: 500; font-size: var(--type-size-meta); }
 }
 
-@media (max-width: 500px) {
+@media (max-width: 480px) {
   .calc-compare { padding: 20px 12px; }
   .calc-compare-row { gap: 10px; }
   .calc-frame { max-width: 40vw; }
@@ -1154,22 +692,19 @@
   background-color: transparent;
 }
 
-/* Solution layout — text left, image right */
+/* Solution layout — text left, image right. The gap tightens at 768px; at
+   480px the image moves above the text. */
 .solution-layout {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: clamp(32px, 8vw, 64px);
+  gap: var(--spacing-large);
   width: 100%;
   max-width: 768px;
   padding: clamp(16px, 4vw, 32px) clamp(16px, 4vw, 32px) 0 clamp(16px, 4vw, 32px);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border-subtle);
-  border-radius: 16px;
 }
 
 .solution-text { flex: 1; max-width: 480px; padding-bottom: 32px; }
-.solution-title-cg { padding-bottom: 8px; }
 .solution-subtitle-cg { padding-bottom: 0px; }
 
 .solution-bullets { margin: 16px 0 0 0; padding: 0; list-style: none; }
@@ -1194,35 +729,24 @@
 
 .solution-bullets li:last-child { margin-bottom: 0; }
 
-.page-cargurus .solution-img {
-  width: auto;
-  max-width: clamp(200px, 30vw, 250px);
-  min-width: 200px;
-  height: auto;
-  border-radius: 8px 8px 0 0;
-  background-color: transparent;
+/* Phone screenshot, cropped at the bottom and resting on the card's edge */
+.solution-img-cg {
   display: block;
-  object-fit: cover;
-  margin-left: auto;
-}
-
-.solution-layout .solution-img-cg {
-  width: clamp(200px, 30vw, 250px);
-  height: 380px;
-  min-width: 200px;
+  flex-shrink: 0;
+  align-self: flex-end;
+  width: clamp(160px, 30vw, 250px);
+  height: auto;
+  aspect-ratio: 250 / 380;
   object-fit: cover;
   object-position: top center;
+  background-color: transparent;
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
 }
-
-/* CarGurus solution card: flush to frame edge */
-.page-cargurus .solution-card { overflow: hidden; }
 
 /* Solution image grid */
 .solution-grid-frame {
   width: 100%;
   max-width: 768px;
-  background: rgba(0, 0, 0, 0.05);
-  border-radius: 16px;
   padding: clamp(16px, 4vw, 32px) clamp(16px, 4vw, 48px);
   margin-top: 32px;
 }
@@ -1253,56 +777,26 @@
   border-radius: 8px;
   display: block;
   object-fit: cover;
+  background-color: transparent;
 }
 
-/* Focus highlight: dim non-featured images in each solution showcase */
-.solution-section + .solution-showcase-section .solution-image-grid .solution-img:nth-child(2),
-.solution-section + .solution-showcase-section .solution-image-grid .solution-img:nth-child(3) {
-  opacity: 0.3;
+@media (max-width: 768px) {
+  .solution-layout { gap: var(--spacing-medium); }
 }
 
-.solution-section + .solution-showcase-section + .solution-showcase-section .solution-image-grid .solution-img:nth-child(1),
-.solution-section + .solution-showcase-section + .solution-showcase-section .solution-image-grid .solution-img:nth-child(3) {
-  opacity: 0.3;
+@media (max-width: 480px) {
+  .solution-layout {
+    flex-direction: column-reverse; /* image above the text */
+    align-items: stretch;
+    gap: var(--spacing-small);
+  }
+  .solution-text { padding-bottom: var(--spacing-small); }
+  .solution-img-cg {
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: var(--radius-md);
+  }
 }
-
-.solution-section + .solution-showcase-section + .solution-showcase-section + .solution-showcase-section .solution-image-grid .solution-img:nth-child(1),
-.solution-section + .solution-showcase-section + .solution-showcase-section + .solution-showcase-section .solution-image-grid .solution-img:nth-child(2) {
-  opacity: 0.3;
-}
-
-@media (max-width: 650px) {
-  .solution-layout { flex-direction: column; gap: 16px; }
-  .solution-text { max-width: 100%; }
-  .solution-image { width: 100%; }
-  .page-cargurus .solution-img { max-width: 150px; margin-left: 0; }
-  .solution-layout .solution-img-cg { width: 150px; height: 260px; }
-  .solution-bullets li { display: none; }
-  .solution-image-grid { flex-direction: row; align-items: flex-start; }
-  .solution-grid-frame { padding: clamp(16px, 4vw, 32px) clamp(16px, 4vw, 48px); }
-}
-
-/* Research quote */
-.research-quote {
-  background: var(--color-surface);
-  border-radius: 16px;
-  border: 1px solid var(--color-border-subtle);
-  padding: clamp(16px, 4vw, 32px);
-  margin-top: var(--spacing-small);
-  max-width: 504px;
-}
-
-.research-quote .quote-text {
-  color: var(--color-text-secondary);
-  font-weight: 500;
-  font-size: var(--type-size-heading);
-  line-height: 1.33;
-  letter-spacing: -0.015em;
-  margin: 0;
-  width: 100%;
-}
-
-.research-quote .quote-attrib { margin: 16px 0 0; }
 
 /* Competitive comparison */
 .comp-row {
@@ -1318,12 +812,6 @@
   max-width: 306px;
   height: auto;
   display: block;
-}
-
-.comp-col {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
 }
 
 .comp-list { display: flex; flex-direction: column; gap: 16px; margin: 0; padding: 0; }
@@ -1345,19 +833,14 @@
   align-items: start;
 }
 
-@media (max-width: 816px) {
+@media (max-width: 768px) {
   .comp-row { flex-direction: column; gap: var(--spacing-large); padding-top: var(--spacing-medium); }
   .comp-columns { width: 100%; column-gap: var(--spacing-large); row-gap: 16px; }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 480px) {
   .comp-columns { grid-template-columns: 1fr; }
-  .comp-item-desc { display: none; }
-  .comp-item-title { font-size: var(--type-size-meta); font-weight: 500; }
-  .page-cargurus .comp-accent { font-weight: 500; }
-  .comp-image { max-width: clamp(250px, 65vw, 350px); }
-  .comp-row { gap: 32px; }
-  .comp-columns .comp-list + .comp-list > .comp-item:first-child { margin-top: 16px; }
+  .comp-row { gap: var(--spacing-medium); }
 }
 
 
@@ -1366,14 +849,5 @@
    Add class="page-bodegabay" to <body> in bodegabay.html
    ========================================================= */
 
-.page-bodegabay .goal-number {
-  border-color: #6149A2;
-  color: #6149A2;
-}
+.page-bodegabay { --accent: #6149A2; }
 
-.page-bodegabay .goal-card { border-color: #6149A2; }
-
-.page-bodegabay .summary-status:hover .visit-site-link { color: #6149A2; text-decoration-color: #6149A2; }
-.page-bodegabay .visit-site-link:hover { color: #6149A2; text-decoration-color: #6149A2; }
-.page-bodegabay .process-link:hover .process-link-text { color: #6149A2; }
-.page-bodegabay .process-link:hover { text-decoration-color: #6149A2; }

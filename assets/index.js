@@ -82,6 +82,26 @@
   setTimeout(reveal, 1200);
 })();
 
+// Homepage: start fetching a case study page when its card is hovered or
+// focused, so it's partly loaded by the time it's clicked. (Browsers without
+// prefetch support, like Safari, just ignore this.)
+(function() {
+  if (navigator.connection && navigator.connection.saveData) return;
+  const fetched = new Set();
+  document.querySelectorAll('.work-preview-link, .thumbnail-view-link').forEach(link => {
+    const prefetch = () => {
+      if (fetched.has(link.href)) return;
+      fetched.add(link.href);
+      const hint = document.createElement('link');
+      hint.rel = 'prefetch';
+      hint.href = link.href;
+      document.head.appendChild(hint);
+    };
+    link.addEventListener('pointerenter', prefetch);
+    link.addEventListener('focus', prefetch);
+  });
+})();
+
 // 1) Global: contact nav — copy the footer icons into each Contact popover
 // (footer is the single source of truth). Hover/reveal is handled in CSS.
 document.addEventListener('DOMContentLoaded', () => {
@@ -162,7 +182,7 @@ document.addEventListener('DOMContentLoaded', () => {
     window.__interestsCaptionsInit = true;
     document.querySelectorAll('.about-interests-photo').forEach(photo => {
       photo.addEventListener('click', function() {
-        if (window.innerWidth <= 481) {
+        if (window.innerWidth <= 480) {
           const isActive = this.classList.contains('active');
           document.querySelectorAll('.about-interests-photo').forEach(p => p.classList.remove('active'));
           if (!isActive) this.classList.add('active');
